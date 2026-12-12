@@ -1,0 +1,27 @@
+services:
+  db:
+    image: postgres:17
+    ports: ["127.0.0.1:55432:5432"]
+    environment:
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-}
+      TZ: America/Guayaquil
+    volumes: ["pg:/var/lib/postgresql/data"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 5s
+      retries: 10
+  api:
+    profiles: [cloud]
+    build:
+      context: .
+      target: api
+    env_file: .env.cloud
+  web:
+    profiles: [cloud]
+    build:
+      context: .
+      target: web
+    ports: ["127.0.0.1:8080:8080"]
+    depends_on: [api]
+volumes:
+  pg:

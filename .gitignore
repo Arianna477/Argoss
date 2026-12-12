@@ -1,0 +1,13 @@
+node_modules/
+.tools/
+.cache/
+.local/
+.env*
+!.env.example
+dist/
+coverage/
+test-results/
+playwright-report/
+*.log
+*.pem
+client_secret*.json

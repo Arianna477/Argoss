@@ -1,0 +1,2 @@
+# Fotos públicas
+Coloca aquí únicamente copias optimizadas y autorizadas. Nunca originales. Usa portada.webp, combo.webp e individual.webp. También se aceptan jpg, jpeg y png en minúsculas, un archivo por nombre. Para otras publicaciones o combos usa su UUID como nombre. Se recorta al centro. La vista previa del administrador solo vive en la pestaña. Reinicia dev si Vite no detecta un archivo nuevo.

@@ -1,0 +1,20 @@
+{
+  "name": "@argoss/api",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "express": "latest",
+    "helmet": "latest",
+    "cors": "latest",
+    "express-rate-limit": "latest",
+    "pino": "latest",
+    "multer": "latest",
+    "sharp": "latest",
+    "@googleapis/drive": "latest",
+    "@aws-sdk/client-s3": "latest",
+    "@prisma/client": "7",
+    "@prisma/adapter-pg": "7",
+    "@supabase/supabase-js": "latest",
+    "dotenv": "latest"
+  }
+}

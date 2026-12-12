@@ -1,0 +1,8 @@
+{
+  "name": "@argoss/shared",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "zod": "latest"
+  }
+}

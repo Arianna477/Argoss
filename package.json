@@ -1,0 +1,50 @@
+{
+  "name": "argoss",
+  "private": true,
+  "overrides": {"@prisma/config":{"effect":"3.22.6"}},
+  "type": "module",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "engines": {
+    "node": "24.x"
+  },
+  "scripts": {
+    "google:check": "tsx scripts/google.ts",
+    "db:generate": "prisma generate",
+    "db:studio": "prisma studio --port 5555 --browser none",
+    "db:stop": "node_modules\\@embedded-postgres\\windows-x64\\native\\bin\\pg_ctl.exe stop -D .local/pg -m fast",
+    "dev": "tsx scripts/dev.ts",
+    "build": "npm run typecheck && vite build apps/web",
+    "lint": "eslint apps scripts tests",
+    "format": "prettier --write apps scripts tests docs",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run tests/unit",
+    "test:e2e": "playwright test",
+    "db:migrate": "prisma migrate deploy",
+    "db:seed": "tsx scripts/seed.ts",
+    "check": "npm run lint && npm run build && npm test"
+  },
+  "devDependencies": {
+    "prisma": "7",
+    "tsx": "latest",
+    "typescript": "5",
+    "@types/node": "24",
+    "@types/react": "latest",
+    "@types/react-dom": "latest",
+    "@types/express": "latest",
+    "@types/cors": "latest",
+    "@types/multer": "latest",
+    "@types/supertest": "latest",
+    "vitest": "latest",
+    "supertest": "latest",
+    "@playwright/test": "latest",
+    "@testing-library/react": "latest",
+    "jsdom": "latest",
+    "eslint": "9",
+    "typescript-eslint": "latest",
+    "prettier": "latest",
+    "embedded-postgres": "17.12.0-beta.19"
+  }
+}

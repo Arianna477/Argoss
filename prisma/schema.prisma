@@ -1,0 +1,57 @@
+generator client {
+ provider = "prisma-client-js"
+}
+datasource db {
+ provider = "postgresql"
+}
+enum Role {
+ CLIENT
+ ADMIN
+}
+model Profile {
+ id String @id @db.Uuid
+ role Role @default(CLIENT)
+ orders Order[]
+ createdAt DateTime @default(now())
+}
+model Package {
+ id String @id @default(uuid()) @db.Uuid
+ title String
+ description String
+ cents Int
+ active Boolean @default(true)
+ orders Order[]
+ createdAt DateTime @default(now())
+ updatedAt DateTime @updatedAt
+}
+model Publication {
+ id String @id @default(uuid()) @db.Uuid
+ title String
+ description String
+ active Boolean @default(true)
+ createdAt DateTime @default(now())
+ updatedAt DateTime @updatedAt
+}
+enum Status {
+ PENDING
+ SIMULATED
+}
+model Order {
+ id String @id @default(uuid()) @db.Uuid
+ profileId String @db.Uuid
+ profile Profile @relation(fields:[profileId],references:[id])
+ packageId String @db.Uuid
+ product Package @relation(fields:[packageId],references:[id])
+ title String
+ cents Int
+ status Status @default(PENDING)
+ createdAt DateTime @default(now())
+ @@index([profileId,createdAt])
+}
+model Audit {
+ id String @id @default(uuid()) @db.Uuid
+ actor String @db.Uuid
+ action String
+ target String @db.Uuid
+ createdAt DateTime @default(now())
+}

@@ -1,0 +1,17 @@
+{
+  "name": "@argoss/web",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "react": "latest",
+    "react-dom": "latest",
+    "vite": "latest",
+    "@vitejs/plugin-react": "latest",
+    "tailwindcss": "latest",
+    "@tailwindcss/vite": "latest",
+    "react-router-dom": "latest",
+    "@tanstack/react-query": "latest",
+    "react-hook-form": "latest",
+    "lucide-react": "latest"
+  }
+}

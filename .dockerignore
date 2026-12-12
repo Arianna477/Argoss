@@ -1,0 +1,8 @@
+.git
+.local
+.tools
+.cache
+.env*
+**/node_modules
+**/dist
+test-results
